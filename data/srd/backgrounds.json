@@ -1,0 +1,14 @@
+[
+  {"id": "acolyte", "name": "Acólito", "description": "Creciste al servicio de un templo, entre rezos y libros sagrados.",
+   "abilityOptions": ["int", "wis", "cha"], "skills": ["insight", "religion"], "tool": "Material de caligrafía", "feat": "Iniciado en la magia (clérigo)",
+   "gear": [{"id": "calligraphers_supplies", "qty": 1}, {"id": "book", "qty": 1}, {"id": "holy_symbol", "qty": 1}, {"id": "parchment", "qty": 10}, {"id": "robe", "qty": 1}], "gp": 8},
+  {"id": "criminal", "name": "Criminal", "description": "Viviste de favores turbios, atajos y sombras.",
+   "abilityOptions": ["dex", "con", "int"], "skills": ["sleight_of_hand", "stealth"], "tool": "Herramientas de ladrón", "feat": "Alerta",
+   "gear": [{"id": "dagger", "qty": 2}, {"id": "thieves_tools", "qty": 1}, {"id": "crowbar", "qty": 1}, {"id": "pouch", "qty": 2}, {"id": "travelers_clothes", "qty": 1}], "gp": 16},
+  {"id": "sage", "name": "Sabio", "description": "Pasaste años entre bibliotecas, mapas y manuscritos.",
+   "abilityOptions": ["con", "int", "wis"], "skills": ["arcana", "history"], "tool": "Material de caligrafía", "feat": "Iniciado en la magia (mago)",
+   "gear": [{"id": "quarterstaff", "qty": 1}, {"id": "calligraphers_supplies", "qty": 1}, {"id": "book", "qty": 1}, {"id": "parchment", "qty": 8}, {"id": "robe", "qty": 1}], "gp": 8},
+  {"id": "soldier", "name": "Soldado", "description": "Serviste en una milicia o un ejército y conoces la disciplina.",
+   "abilityOptions": ["str", "dex", "con"], "skills": ["athletics", "intimidation"], "tool": "Juego de mesa", "feat": "Atacante salvaje",
+   "gear": [{"id": "spear", "qty": 1}, {"id": "shortbow", "qty": 1}, {"id": "arrows", "qty": 20}, {"id": "quiver", "qty": 1}, {"id": "healers_kit", "qty": 1}, {"id": "gaming_set", "qty": 1}, {"id": "travelers_clothes", "qty": 1}], "gp": 14}
+]

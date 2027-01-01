@@ -1,0 +1,95 @@
+[
+  {"id": "ilda_raiz", "text": "La alcaldesa Ilda te mira de arriba abajo. «Forastero, {jugador}, ¿verdad? La torre del faro lleva semanas a oscuras. Las barcas de la niebla se pierden y hay gente que ha desaparecido en el camino. No puedo pagar mucho, pero Brumaceda os lo agradecería para siempre.»",
+   "branches": [
+     {"requires": [{"type": "questStatus", "quest": "la_luz_apagada", "status": "completed"}], "next": "ilda_fin"},
+     {"requires": [{"type": "questStatus", "quest": "la_luz_apagada", "status": "active"}], "next": "ilda_activa"}],
+   "choices": [
+     {"text": "Acepto el encargo. Iré a la torre.", "effects": [{"type": "startQuest", "id": "la_luz_apagada"}], "next": "ilda_aceptada"},
+     {"text": "Ahora mismo no puedo. Volveré más tarde."}]},
+  {"id": "ilda_aceptada", "text": "«Gracias, {jugador}. Empieza por la taberna: Brenna oye cada rumor del valle. Y ten cuidado en el camino del bosque.»",
+   "choices": [{"text": "Entendido.", "next": "ilda_raiz"}, {"text": "Me pongo en marcha."}]},
+  {"id": "ilda_activa", "text": "«¿Alguna novedad, {jugador}? La niebla se espesa cada noche. Brenna suele saber algo, y Gorm guarda muchas llaves en su forja.»",
+   "choices": [{"text": "Sigo en ello."}]},
+  {"id": "ilda_fin", "text": "Ilda sonríe por primera vez desde que la conoces. «Desde mi ventana vi la luz esta noche. Brumaceda no olvida a quien la devuelve. Tienes un techo y un plato en cualquier casa del valle.»",
+   "choices": [{"text": "Me alegra haber ayudado."}]},
+
+  {"id": "brenna_raiz", "text": "Brenna limpia una jarra y te sonríe. «Bienvenido al Farol Quebrado, {jugador}. Hay estofado caliente, cama por cinco pp y más chismes de los que caben en un barril.»",
+   "choices": [
+     {"text": "Me manda Ilda. ¿Qué sabes de la torre del faro?", "requires": [{"type": "questStatus", "quest": "la_luz_apagada", "status": "active"}], "effects": [{"type": "setFlag", "flag": "hablo_brenna_torre"}], "next": "brenna_torre"},
+     {"text": "¿Hay rumores interesantes?", "next": "brenna_rumores"},
+     {"text": "Hasta luego."}]},
+  {"id": "brenna_torre", "text": "Brenna baja la voz. «Un grupo de bandidos se instaló en la torre, con un tal Morvan al mando. Cerraron el portón con candado. Gorm, el herrero, guarda una copia de la llave. Y si eres de los que resuelven las cosas a golpes o con buena mano para las cerraduras, el portón es viejo.»",
+   "choices": [{"text": "Gracias, Brenna.", "next": "brenna_raiz"}]},
+  {"id": "brenna_rumores", "text": "«El molinero ha perdido a su gato y anda por la plaza como alma en pena. Y dicen que hay un claro escondido en el bosque donde la niebla no entra, pero nadie sabe llegar. Por lo demás, los lobos están más atrevidos este año.»",
+   "choices": [{"text": "Interesante.", "next": "brenna_raiz"}]},
+
+  {"id": "gorm_raiz", "text": "Gorm levanta la vista del yunque. «Mmm. ¿Qué buscas?»",
+   "choices": [
+     {"text": "Necesito la llave de la torre del faro.", "requires": [{"type": "questStatus", "quest": "la_luz_apagada", "status": "active"}, {"type": "notFlag", "flag": "torre_desbloqueada"}], "next": "gorm_llave"},
+     {"text": "Cuéntame algo de tu oficio.", "next": "gorm_oficio"},
+     {"text": "Nada, gracias."}]},
+  {"id": "gorm_oficio", "text": "«El metal recuerda cada golpe. Si lo trabajas con prisa, se rompe. Si lo trabajas con paciencia, te salva la vida.» Gorm vuelve al yunque.",
+   "choices": [{"text": "Buen consejo.", "next": "gorm_raiz"}]},
+  {"id": "gorm_llave", "text": "«¿La llave del faro? Mmm. La guardo por si acaso. No la regalo: veinte monedas de oro, o convénceme de que eres de fiar.»",
+   "choices": [
+     {"text": "Pagar 20 po.", "requires": [{"type": "hasGold", "gp": 20}], "effects": [{"type": "takeGold", "gp": 20}, {"type": "giveItem", "id": "llave_torre"}, {"type": "setFlag", "flag": "torre_desbloqueada"}], "next": "gorm_llave_ok"},
+     {"text": "Persuadirlo: «La gente del valle te lo agradecerá.»", "check": {"skill": "persuasion", "dc": 13,
+       "success": {"effects": [{"type": "giveItem", "id": "llave_torre"}, {"type": "setFlag", "flag": "torre_desbloqueada"}], "next": "gorm_llave_ok", "text": "Gorm asiente despacio."},
+       "failure": {"next": "gorm_llave", "text": "Gorm gruñe: «Palabras bonitas no pagan carbón.»"}}},
+     {"text": "Intimidarlo: «Dámela, o me la llevo.»", "check": {"skill": "intimidation", "dc": 16,
+       "success": {"effects": [{"type": "giveItem", "id": "llave_torre"}, {"type": "setFlag", "flag": "torre_desbloqueada"}], "next": "gorm_llave_ok", "text": "Gorm resopla y te lanza la llave."},
+       "failure": {"next": "gorm_raiz", "text": "Gorm golpea el yunque con el martillo y te mira sin parpadear."}}},
+     {"text": "Volver.", "next": "gorm_raiz"}]},
+  {"id": "gorm_llave_ok", "text": "Gorm te entrega una llave de hierro negro. «Que la luz vuelva, forastero.»",
+   "choices": [{"text": "Lo haré."}]},
+
+  {"id": "pip_raiz", "text": "Pip se frota las manos. «¡{jugador}! Pasa, pasa. Tengo pociones, cuerda, flechas y el mejor pescado seco de tres valles. Lo que necesites, a buen precio.»",
+   "choices": [
+     {"text": "Pregunta por caminos poco transitados.", "requires": [{"type": "notFlag", "flag": "arboleda_descubierta"}], "check": {"skill": "persuasion", "dc": 11,
+       "success": {"effects": [{"type": "setFlag", "flag": "arboleda_descubierta"}], "next": "pip_sendero", "text": "Pip se inclina hacia ti."},
+       "failure": {"next": "pip_raiz", "text": "Pip finge no oírte y se pone a contar botes."}}},
+     {"text": "¿Algún rumor?", "next": "pip_rumores"},
+     {"text": "Gracias, miraré tu mercancía."}]},
+  {"id": "pip_sendero", "text": "«Entre el tercer pino torcido y la roca musgosa sale un sendero. Lo usaba una druida. No preguntes cómo lo sé.»",
+   "choices": [{"text": "Gracias, Pip.", "next": "pip_raiz"}]},
+  {"id": "pip_rumores", "text": "«Dicen que la hierba de luna crece junto al camino del bosque y que los druidas la pagan con cariño. Yo tengo algunas a un oro. Y que el gato del molinero se escapó detrás de un pescado.»",
+   "choices": [{"text": "Anotado.", "next": "pip_raiz"}]},
+
+  {"id": "tomas_raiz", "text": "Tomás retuerce el delantal. «Bigotes, mi gato, salió el martes y no ha vuelto. Es pequeño, gris y muy tonto. ¿Podrías buscarlo? No tengo mucho que ofrecer.»",
+   "branches": [
+     {"requires": [{"type": "questStatus", "quest": "gato_molinero", "status": "completed"}], "next": "tomas_gracias"},
+     {"requires": [{"type": "questStage", "quest": "gato_molinero", "stage": 1}], "next": "tomas_entrega"},
+     {"requires": [{"type": "questStage", "quest": "gato_molinero", "stage": 0}], "next": "tomas_activa"}],
+   "choices": [
+     {"text": "Buscaré a Bigotes.", "effects": [{"type": "startQuest", "id": "gato_molinero"}], "next": "tomas_aceptada"},
+     {"text": "Lo siento, ahora no."}]},
+  {"id": "tomas_aceptada", "text": "«Gracias, gracias. Le gustan los matorrales y, dicen, el pescado seco. Lo vi por última vez camino del bosque.»",
+   "choices": [{"text": "Lo encontraré."}]},
+  {"id": "tomas_activa", "text": "«¿Algo de Bigotes? Si huele a pescado, seguro que está cerca.»",
+   "choices": [{"text": "Sigo buscando."}]},
+  {"id": "tomas_entrega", "text": "Los ojos de Tomás se llenan de lágrimas al ver al gato en tus brazos. «¡Bigotes! ¡Bichejo tonto!»",
+   "choices": [{"text": "Entregar a Bigotes.", "effects": [{"type": "setFlag", "flag": "gato_devuelto"}], "next": "tomas_gracias"}]},
+  {"id": "tomas_gracias", "text": "«No sé cómo agradecértelo, {jugador}. Toma, es lo poco que tengo. Ahora Bigotes duerme en la cocina, ¡y no lo dejo salir!»",
+   "choices": [{"text": "Cuídalo bien."}]},
+
+  {"id": "lira_raiz", "text": "Lira te observa con serenidad. «Pocos encuentran la arboleda, {jugador}. Las raíces te dejaron pasar, así que supongo que no vienes a hacer daño.»",
+   "branches": [
+     {"requires": [{"type": "questStatus", "quest": "hierbas_para_lira", "status": "completed"}], "next": "lira_gracias"},
+     {"requires": [{"type": "questStage", "quest": "hierbas_para_lira", "stage": 1}], "next": "lira_entrega"},
+     {"requires": [{"type": "questStage", "quest": "hierbas_para_lira", "stage": 0}], "next": "lira_activa"}],
+   "choices": [
+     {"text": "¿Puedo ayudarte en algo?", "effects": [{"type": "startQuest", "id": "hierbas_para_lira"}], "next": "lira_aceptada"},
+     {"text": "Solo paso a descansar."}]},
+  {"id": "lira_aceptada", "text": "«Necesito hierba de luna para mis ungüentos. Crece junto al camino, entre los helechos, y también se vende en el mercado. Con una basta.»",
+   "choices": [{"text": "Te la traeré."}]},
+  {"id": "lira_activa", "text": "«¿Ya tienes la hierba de luna? Busca cerca del camino del bosque.»",
+   "choices": [{"text": "Aún no."}]},
+  {"id": "lira_entrega", "text": "«Veo que la llevas. ¿Me la das?»",
+   "choices": [
+     {"text": "Entregar la hierba de luna.", "requires": [{"type": "hasItem", "id": "hierba_luna"}], "effects": [{"type": "removeItem", "id": "hierba_luna"}, {"type": "setFlag", "flag": "hierbas_entregadas"}], "next": "lira_gracias"},
+     {"text": "Todavía no la tengo."}]},
+  {"id": "lira_gracias", "text": "Lira sonríe. «El bosque te lo agradece. Si te hiere algún camino, el estanque y mi bálsamo te ayudarán.»",
+   "choices": [
+     {"text": "Aceptar el bálsamo.", "requires": [{"type": "notFlag", "flag": "balsamo_recibido"}], "effects": [{"type": "giveItem", "id": "pocion_curacion"}, {"type": "setFlag", "flag": "balsamo_recibido"}], "next": "lira_gracias"},
+     {"text": "Gracias, Lira."}]}
+]

@@ -1,0 +1,521 @@
+[
+  {
+    "id": "taberna",
+    "name": "La Taberna del Farol Quebrado",
+    "start": true,
+    "restAllowed": true,
+    "restCost": 50,
+    "description": "Una taberna de vigas oscuras en el corazón de Brumaceda. El fuego crepita, huele a estofado y a leña mojada, y desde la ventana se ve, muy lejos, la silueta apagada de la Torre del Faro.",
+    "npcs": [
+      "brenna",
+      "pnj_inexistente"
+    ],
+    "exits": [
+      {
+        "to": "plaza",
+        "requires": [
+          {
+            "type": "hasFlag",
+            "flag": "bandera_fantasma"
+          }
+        ]
+      }
+    ],
+    "points": [
+      {
+        "id": "tablon",
+        "name": "Leer el tablón de anuncios",
+        "description": "Un tablón lleno de avisos clavados con cuchillos.",
+        "once": false,
+        "text": "Lees los avisos: «Se busca quien reavive el faro», «Gato perdido, se gratifica» y «Hierbas de luna, se pagan bien».",
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "plaza",
+    "name": "Plaza de Brumaceda",
+    "restAllowed": false,
+    "description": "La plaza del pueblo está rodeada de casas de piedra cubiertas de niebla. Una fuente vieja borbotea en el centro y los vecinos cuchichean mirando hacia la torre sin luz.",
+    "npcs": [
+      "ilda",
+      "tomas"
+    ],
+    "exits": [
+      {
+        "to": "taberna"
+      },
+      {
+        "to": "mercado"
+      },
+      {
+        "to": "camino_bosque"
+      },
+      {
+        "to": "ciudad_fantasma"
+      }
+    ],
+    "points": [
+      {
+        "id": "fuente",
+        "name": "Buscar monedas en la fuente",
+        "description": "Algo brilla entre las piedras del fondo.",
+        "text": "Hurgas en el fondo de la fuente.",
+        "check": {
+          "skill": "investigation",
+          "dc": 12,
+          "success": [
+            {
+              "type": "giveGold",
+              "sp": 7
+            }
+          ],
+          "failure": [
+            {
+              "type": "say",
+              "text": "Solo encuentras barro y algún guijarro."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado",
+    "name": "Mercado de Brumaceda",
+    "restAllowed": false,
+    "description": "Puestos de lona y carretas bajo una luz gris. Se oye el martillo de una forja y se mezclan olores de pescado seco, cuero curtido y hierbas.",
+    "npcs": [
+      "gorm",
+      "pip"
+    ],
+    "exits": [
+      {
+        "to": "plaza"
+      }
+    ],
+    "shop": {
+      "name": "Puesto de Pip",
+      "keeper": "pip",
+      "stock": [
+        {
+          "id": "pocion_curacion"
+        },
+        {
+          "id": "pescado_seco"
+        },
+        {
+          "id": "hierba_luna"
+        },
+        {
+          "id": "torch"
+        },
+        {
+          "id": "rations"
+        },
+        {
+          "id": "rope"
+        },
+        {
+          "id": "dagger"
+        },
+        {
+          "id": "shortsword"
+        },
+        {
+          "id": "longsword"
+        },
+        {
+          "id": "shortbow"
+        },
+        {
+          "id": "arrows"
+        },
+        {
+          "id": "leather"
+        },
+        {
+          "id": "shield"
+        },
+        {
+          "id": "objeto_inexistente"
+        }
+      ]
+    },
+    "points": []
+  },
+  {
+    "id": "camino_bosque",
+    "name": "Camino del Bosque Hondo",
+    "restAllowed": false,
+    "description": "Un camino de tierra húmeda que se adentra entre pinos y helechos. La niebla se enreda en las ramas. Al final se alza el portón de hierro de la Torre del Faro.",
+    "npcs": [],
+    "encounter": {
+      "chance": 35,
+      "table": [
+        {
+          "enemies": [
+            "lobo_gris"
+          ],
+          "weight": 3
+        },
+        {
+          "enemies": [
+            "trasgo",
+            "trasgo"
+          ],
+          "weight": 2
+        },
+        {
+          "enemies": [
+            "bandido"
+          ],
+          "weight": 2
+        }
+      ]
+    },
+    "exits": [
+      {
+        "to": "plaza"
+      },
+      {
+        "to": "torre",
+        "label": "Torre del Faro",
+        "requires": [
+          {
+            "type": "hasFlag",
+            "flag": "torre_desbloqueada"
+          }
+        ],
+        "lockedText": "El portón de la torre está cerrado con llave."
+      },
+      {
+        "to": "arboleda",
+        "hidden": true,
+        "requires": [
+          {
+            "type": "hasFlag",
+            "flag": "arboleda_descubierta"
+          }
+        ]
+      }
+    ],
+    "points": [
+      {
+        "id": "sendero_oculto",
+        "name": "Buscar un sendero apartado",
+        "description": "Entre los helechos parece haber una huella.",
+        "requires": [
+          {
+            "type": "notFlag",
+            "flag": "arboleda_descubierta"
+          }
+        ],
+        "text": "Rastreas los alrededores.",
+        "check": {
+          "skill": "perception",
+          "dc": 12,
+          "success": [
+            {
+              "type": "setFlag",
+              "flag": "arboleda_descubierta"
+            },
+            {
+              "type": "say",
+              "text": "Descubres un sendero oculto que serpentea hacia una arboleda."
+            }
+          ],
+          "failure": [
+            {
+              "type": "say",
+              "text": "Solo ves maleza. Quizá con otra mirada."
+            }
+          ]
+        }
+      },
+      {
+        "id": "porton_forzar",
+        "name": "Forzar la cerradura del portón",
+        "description": "Un candado viejo y oxidado guarda la torre.",
+        "requires": [
+          {
+            "type": "questStatus",
+            "quest": "la_luz_apagada",
+            "status": "active"
+          },
+          {
+            "type": "notFlag",
+            "flag": "torre_desbloqueada"
+          }
+        ],
+        "text": "Trabajas la cerradura.",
+        "check": {
+          "skill": "sleight_of_hand",
+          "dc": 14,
+          "success": [
+            {
+              "type": "setFlag",
+              "flag": "torre_desbloqueada"
+            },
+            {
+              "type": "say",
+              "text": "Clic. El portón se abre con un chirrido."
+            }
+          ],
+          "failure": [
+            {
+              "type": "say",
+              "text": "La ganzúa se atasca. Puedes intentarlo otra vez."
+            }
+          ]
+        }
+      },
+      {
+        "id": "porton_derribar",
+        "name": "Derribar el portón a golpes",
+        "description": "La madera está podrida, pero el hierro es sólido.",
+        "requires": [
+          {
+            "type": "questStatus",
+            "quest": "la_luz_apagada",
+            "status": "active"
+          },
+          {
+            "type": "notFlag",
+            "flag": "torre_desbloqueada"
+          }
+        ],
+        "text": "Embistes el portón con el hombro.",
+        "check": {
+          "skill": "athletics",
+          "dc": 15,
+          "success": [
+            {
+              "type": "setFlag",
+              "flag": "torre_desbloqueada"
+            },
+            {
+              "type": "say",
+              "text": "Las bisagras ceden y el portón cae con estrépito."
+            }
+          ],
+          "failure": [
+            {
+              "type": "say",
+              "text": "El portón apenas se mueve. Te duele el hombro."
+            }
+          ]
+        }
+      },
+      {
+        "id": "buscar_gato",
+        "name": "Buscar a Bigotes entre los matorrales",
+        "description": "Algo se mueve entre las zarzas.",
+        "requires": [
+          {
+            "type": "questStage",
+            "quest": "gato_molinero",
+            "stage": 0
+          }
+        ],
+        "text": "Te agachas entre las zarzas.",
+        "check": {
+          "skill": "perception",
+          "dc": 11,
+          "success": [
+            {
+              "type": "setFlag",
+              "flag": "gato_encontrado"
+            },
+            {
+              "type": "say",
+              "text": "Ahí está Bigotes, asustado y con una hoja en el lomo. Lo tomas en brazos."
+            }
+          ],
+          "failure": [
+            {
+              "type": "say",
+              "text": "Oyes maullidos, pero no ves al gato. Prueba otra vez."
+            }
+          ]
+        }
+      },
+      {
+        "id": "cebo_pescado",
+        "name": "Dejar pescado seco como cebo",
+        "description": "Un gato difícilmente resiste el olor a pescado.",
+        "requires": [
+          {
+            "type": "questStage",
+            "quest": "gato_molinero",
+            "stage": 0
+          },
+          {
+            "type": "hasItem",
+            "id": "pescado_seco"
+          }
+        ],
+        "text": "Dejas un trozo de pescado y esperas.",
+        "effects": [
+          {
+            "type": "removeItem",
+            "id": "pescado_seco"
+          },
+          {
+            "type": "setFlag",
+            "flag": "gato_encontrado"
+          },
+          {
+            "type": "say",
+            "text": "Bigotes sale de los arbustos y se deja coger sin protestar."
+          }
+        ]
+      },
+      {
+        "id": "recoger_hierba",
+        "name": "Recoger hierba de luna",
+        "description": "Unas hojas plateadas crecen al pie de un pino.",
+        "text": "Recoges un manojo de hierba de luna.",
+        "effects": [
+          {
+            "type": "giveItem",
+            "id": "hierba_luna"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "torre",
+    "name": "Torre del Faro",
+    "restAllowed": false,
+    "description": "El interior de la torre huele a humo frío y a ceniza. Una escalera de caracol sube hacia la linterna apagada, y de las sombras llegan ruidos de huesos y botas.",
+    "npcs": [],
+    "encounter": {
+      "chance": 30,
+      "table": [
+        {
+          "enemies": [
+            "esqueleto"
+          ],
+          "weight": 2
+        },
+        {
+          "enemies": [
+            "esqueleto",
+            "trasgo"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    "exits": [
+      {
+        "to": "camino_bosque"
+      }
+    ],
+    "points": [
+      {
+        "id": "subir_cima",
+        "name": "Subir a la cima de la torre",
+        "description": "Arriba se oyen voces y el chasquido de un fuego pequeño.",
+        "once": false,
+        "requires": [
+          {
+            "type": "notFlag",
+            "flag": "boss_derrotado"
+          }
+        ],
+        "text": "Subes la escalera con cuidado.",
+        "effects": [
+          {
+            "type": "startCombat",
+            "enemies": [
+              "morvan",
+              "bandido"
+            ],
+            "onVictory": [
+              {
+                "type": "setFlag",
+                "flag": "boss_derrotado"
+              },
+              {
+                "type": "say",
+                "text": "Morvan cae y la linterna de la torre queda libre."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "encender_faro",
+        "name": "Encender el faro",
+        "description": "La linterna espera una chispa.",
+        "requires": [
+          {
+            "type": "hasFlag",
+            "flag": "boss_derrotado"
+          },
+          {
+            "type": "notFlag",
+            "flag": "luz_encendida"
+          }
+        ],
+        "text": "Prendes la mecha de la linterna.",
+        "effects": [
+          {
+            "type": "setFlag",
+            "flag": "luz_encendida"
+          },
+          {
+            "type": "say",
+            "text": "La luz del faro vuelve a brillar sobre el valle."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arboleda",
+    "name": "Arboleda Escondida",
+    "restAllowed": true,
+    "restCost": 0,
+    "description": "Un claro rodeado de árboles antiguos donde la niebla no entra. Las luciérnagas brillan a plena luz del día y un estanque de agua clara refleja un cielo que no es del todo el tuyo.",
+    "npcs": [
+      "lira"
+    ],
+    "exits": [
+      {
+        "to": "camino_bosque"
+      }
+    ],
+    "points": [
+      {
+        "id": "estanque",
+        "name": "Beber del estanque",
+        "description": "El agua parece brillar suavemente.",
+        "once": false,
+        "text": "El agua está fresca y sabe a lluvia de primavera.",
+        "effects": [
+          {
+            "type": "heal",
+            "amount": 4,
+            "companion": true
+          }
+        ]
+      },
+      {
+        "id": "raiz_hueca",
+        "name": "Mirar en la raíz hueca",
+        "description": "Algo tintinea dentro del tronco.",
+        "text": "Metes la mano en el hueco de la raíz.",
+        "effects": [
+          {
+            "type": "giveItem",
+            "id": "pocion_curacion"
+          }
+        ]
+      }
+    ]
+  }
+]

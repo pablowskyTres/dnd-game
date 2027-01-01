@@ -1,0 +1,13 @@
+{
+  "name": "brumaceda",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototipo de RPG de texto original basado en el SRD 5.2 de D&D",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "validate": "node scripts/validate-data.mjs",
+    "check": "node scripts/build-check.mjs",
+    "simulate": "node scripts/simulate-playthrough.mjs"
+  }
+}

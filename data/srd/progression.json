@@ -1,0 +1,6 @@
+{
+  "levelCap": 5,
+  "xpThresholds": [0, 300, 900, 2700, 6500],
+  "proficiencyBonus": [2, 2, 2, 2, 3],
+  "asiLevels": [4]
+}
