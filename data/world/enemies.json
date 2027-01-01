@@ -1,0 +1,22 @@
+[
+  {"id": "trasgo", "name": "Trasgo de las brumas", "srdBase": "Goblin", "description": "Una criatura verdosa y chillona con ojos amarillos que asalta a los viajeros entre la niebla.",
+   "hp": 7, "ac": 15, "initiativeBonus": 2, "attack": {"name": "Cimitarra mellada", "toHit": 4, "damage": "1d6+2", "damageType": "slashing"},
+   "xp": 50, "cp": 60, "loot": [{"id": "pocion_curacion", "chance": 10}], "portraitKind": "humanoid", "portraitSeed": "trasgo-brumas",
+   "appearance": {"skin": "brown", "hair": "bald", "hairColor": "black", "eyes": "amber", "accessory": "hood", "build": "slim", "beard": "none", "scar": "cheek"}},
+  {"id": "lobo_gris", "name": "Lobo gris de Brumaceda", "srdBase": "Wolf", "description": "Un lobo flaco de pelaje ceniza que rastrea a los caminantes solitarios.",
+   "hp": 11, "ac": 13, "initiativeBonus": 2, "attack": {"name": "Mordisco", "toHit": 4, "damage": "2d4+2", "damageType": "piercing"},
+   "xp": 50, "cp": 0, "loot": [{"id": "colmillo_lobo", "chance": 50}], "portraitKind": "animal", "animal": "wolf", "portraitSeed": "lobo-gris"},
+  {"id": "esqueleto", "name": "Esqueleto guardián", "srdBase": "Skeleton", "description": "Huesos resecos atados a la torre por un hechizo antiguo.",
+   "hp": 13, "ac": 13, "initiativeBonus": 2, "resistances": ["poison"], "attack": {"name": "Espada corta oxidada", "toHit": 4, "damage": "1d6+2", "damageType": "piercing"},
+   "xp": 50, "cp": 30, "loot": [], "portraitKind": "humanoid", "portraitSeed": "esqueleto-guardian",
+   "appearance": {"skin": "pale", "hair": "bald", "hairColor": "white", "eyes": "gray", "accessory": "helmet", "build": "slim", "beard": "none", "scar": "none"}},
+  {"id": "bandido", "name": "Bandido del camino", "srdBase": "Bandit", "description": "Un salteador de capa raída que cobra peaje a punta de cimitarra.",
+   "hp": 11, "ac": 12, "initiativeBonus": 1, "attack": {"name": "Cimitarra", "toHit": 3, "damage": "1d6+1", "damageType": "slashing"},
+   "xp": 25, "cp": 120, "loot": [{"id": "pocion_curacion", "chance": 15}], "portraitKind": "humanoid", "portraitSeed": "bandido-camino",
+   "appearance": {"skin": "tan", "hair": "short", "hairColor": "brown", "eyes": "green", "accessory": "scarf", "build": "average", "beard": "stubble", "scar": "none"}},
+  {"id": "morvan", "name": "Morvan, el Apagaluces", "srdBase": "Bandit Captain", "boss": true, "description": "El cabecilla que apagó el faro para que las barcas de la niebla no vieran a sus hombres. Viste una coraza remendada y sonríe con desprecio.",
+   "hp": 45, "ac": 15, "initiativeBonus": 2, "attack": {"name": "Espada ancha", "toHit": 5, "damage": "1d8+3", "damageType": "slashing"},
+   "special": {"name": "Golpe doble", "toHit": 5, "damage": "2d6+3", "damageType": "slashing", "uses": 2},
+   "xp": 450, "cp": 4000, "loot": [], "portraitKind": "humanoid", "portraitSeed": "morvan-apagaluces",
+   "appearance": {"skin": "fair", "hair": "long", "hairColor": "black", "eyes": "gray", "accessory": "none", "build": "stocky", "beard": "short", "scar": "eye"}}
+]

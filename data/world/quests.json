@@ -1,0 +1,22 @@
+[
+  {"id": "la_luz_apagada", "title": "La Luz Apagada", "type": "main",
+   "description": "La luz del faro de Brumaceda se apagó hace semanas y la niebla se ha llenado de peligros. La alcaldesa Ilda necesita que alguien suba a la torre y descubra qué ocurre.",
+   "stages": [
+     {"objective": "Pregunta a Brenna, la tabernera, qué se sabe de la torre.", "complete": [{"type": "hasFlag", "flag": "hablo_brenna_torre"}]},
+     {"objective": "Consigue entrar en la Torre del Faro: pide la llave a Gorm o fuerza el portón.", "complete": [{"type": "hasFlag", "flag": "torre_desbloqueada"}]},
+     {"objective": "Sube a la cima de la torre y derrota a Morvan, el Apagaluces.", "complete": [{"type": "hasFlag", "flag": "boss_derrotado"}]},
+     {"objective": "Enciende de nuevo el faro.", "complete": [{"type": "hasFlag", "flag": "luz_encendida"}]}],
+   "rewards": {"xp": 400, "gp": 40, "items": [{"id": "espada_luz"}]}},
+  {"id": "gato_molinero", "title": "El Gato del Molinero", "type": "side",
+   "description": "Tomás Harinas ha perdido a su gato Bigotes y no come ni duerme desde entonces.",
+   "stages": [
+     {"objective": "Busca a Bigotes en el Camino del Bosque.", "complete": [{"type": "hasFlag", "flag": "gato_encontrado"}]},
+     {"objective": "Devuelve a Bigotes a Tomás, en la plaza.", "complete": [{"type": "hasFlag", "flag": "gato_devuelto"}]}],
+   "rewards": {"xp": 150, "gp": 5, "items": [{"id": "pocion_curacion"}]}},
+  {"id": "hierbas_para_lira", "title": "Hierbas para Lira", "type": "side",
+   "description": "Lira, la druida de la arboleda escondida, necesita hierba de luna para sus remedios.",
+   "stages": [
+     {"objective": "Consigue una hierba de luna (crece en el camino del bosque y se vende en el mercado).", "complete": [{"type": "hasItem", "id": "hierba_luna"}]},
+     {"objective": "Entrega la hierba de luna a Lira.", "complete": [{"type": "hasFlag", "flag": "hierbas_entregadas"}]}],
+   "rewards": {"xp": 150, "items": [{"id": "amuleto_bosque"}]}}
+]

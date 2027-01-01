@@ -1,0 +1,135 @@
+[
+  {"id": "barbarian", "name": "Bárbaro", "description": "Guerrero primitivo que canaliza una furia devastadora.",
+   "hitDie": 12, "primaryAbility": "str", "saves": ["str", "con"], "armorProf": ["light", "medium", "shield"], "weaponProf": ["simple", "martial"],
+   "skillChoices": {"count": 2, "options": ["animal_handling", "athletics", "intimidation", "nature", "perception", "survival"]},
+   "unarmoredDefense": "barbarian",
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "greataxe", "qty": 1}, {"id": "handaxe", "qty": 4}, {"id": "explorers_pack", "qty": 1}], "gp": 15},
+     {"id": "B", "items": [], "gp": 75}],
+   "features": {"1": ["Furia", "Defensa sin armadura", "Maestría con armas"], "2": ["Sentido del peligro", "Ataque temerario"], "3": ["Senda del Berserker", "Conocimiento primigenio"], "4": ["Mejora de característica"], "5": ["Ataque adicional", "Movimiento rápido"]},
+   "abilities": [
+     {"id": "furia", "name": "Furia", "description": "Ganas +2 al daño cuerpo a cuerpo y resistencia al daño físico.", "kind": "buff", "uses": 2, "rest": "long", "minLevel": 1,
+      "status": {"id": "furia", "damageBonus": 2, "resist": ["bludgeoning", "piercing", "slashing"], "rounds": null}},
+     {"id": "golpe_brutal", "name": "Golpe brutal", "description": "Un ataque con arma con 1d6 de daño adicional.", "kind": "weaponStrike", "bonusDice": "1d6", "uses": 2, "rest": "short", "minLevel": 1}]},
+  {"id": "bard", "name": "Bardo", "description": "Artista mágico que inspira con música y palabras.",
+   "hitDie": 8, "primaryAbility": "cha", "saves": ["dex", "cha"], "armorProf": ["light"], "weaponProf": ["simple"],
+   "skillChoices": {"count": 3, "options": ["acrobatics", "animal_handling", "arcana", "athletics", "deception", "history", "insight", "intimidation", "investigation", "medicine", "nature", "perception", "performance", "persuasion", "religion", "sleight_of_hand", "stealth", "survival"]},
+   "unarmoredDefense": null,
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "leather", "qty": 1}, {"id": "dagger", "qty": 2}, {"id": "lute", "qty": 1}, {"id": "entertainers_pack", "qty": 1}], "gp": 19},
+     {"id": "B", "items": [], "gp": 90}],
+   "features": {"1": ["Inspiración de bardo", "Lanzamiento de conjuros"], "2": ["Pericia", "Aprendiz de todo"], "3": ["Colegio del Saber"], "4": ["Mejora de característica"], "5": ["Fuente de inspiración"]},
+   "abilities": [
+     {"id": "burla_cruel", "name": "Burla cruel", "description": "Insulto mágico que hiere la mente (1d6 psíquico).", "kind": "attack", "ability": "cha", "damage": "1d6", "damageType": "psychic", "ranged": true, "damageAtLevel": {"5": "2d6"}, "uses": null, "minLevel": 1},
+     {"id": "palabra_curativa", "name": "Palabra curativa", "description": "Curas 2d4 más tu mod. de Carisma.", "kind": "heal", "dice": "2d4", "addAbility": "cha", "uses": 2, "rest": "long", "minLevel": 1}]},
+  {"id": "cleric", "name": "Clérigo", "description": "Campeón divino que canaliza el poder de su dios.",
+   "hitDie": 8, "primaryAbility": "wis", "saves": ["wis", "cha"], "armorProf": ["light", "medium", "shield"], "weaponProf": ["simple"],
+   "skillChoices": {"count": 2, "options": ["history", "insight", "medicine", "persuasion", "religion"]},
+   "unarmoredDefense": null,
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "chain_shirt", "qty": 1}, {"id": "shield", "qty": 1}, {"id": "mace", "qty": 1}, {"id": "holy_symbol", "qty": 1}, {"id": "priests_pack", "qty": 1}], "gp": 7},
+     {"id": "B", "items": [], "gp": 110}],
+   "features": {"1": ["Lanzamiento de conjuros", "Orden divina"], "2": ["Canalizar divinidad"], "3": ["Dominio de la Vida"], "4": ["Mejora de característica"], "5": ["Fulminar no-muertos"]},
+   "abilities": [
+     {"id": "llama_sagrada", "name": "Llama sagrada", "description": "Luz radiante que abrasa al enemigo (1d8 radiante).", "kind": "attack", "ability": "wis", "damage": "1d8", "damageType": "radiant", "ranged": true, "damageAtLevel": {"5": "2d8"}, "uses": null, "minLevel": 1},
+     {"id": "curar_heridas", "name": "Curar heridas", "description": "Curas 1d8 más tu mod. de Sabiduría.", "kind": "heal", "dice": "1d8", "addAbility": "wis", "uses": 3, "rest": "long", "minLevel": 1}]},
+  {"id": "druid", "name": "Druida", "description": "Guardián de la naturaleza con magia primigenia.",
+   "hitDie": 8, "primaryAbility": "wis", "saves": ["int", "wis"], "armorProf": ["light", "shield"], "weaponProf": ["simple"],
+   "skillChoices": {"count": 2, "options": ["arcana", "animal_handling", "insight", "medicine", "nature", "perception", "religion", "survival"]},
+   "unarmoredDefense": null,
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "leather", "qty": 1}, {"id": "shield", "qty": 1}, {"id": "sickle", "qty": 1}, {"id": "druidic_focus", "qty": 1}, {"id": "explorers_pack", "qty": 1}, {"id": "herbalism_kit", "qty": 1}], "gp": 9},
+     {"id": "B", "items": [], "gp": 50}],
+   "features": {"1": ["Lanzamiento de conjuros", "Druídico", "Orden primigenia"], "2": ["Forma salvaje", "Compañero salvaje"], "3": ["Círculo de la Tierra"], "4": ["Mejora de característica"], "5": ["Resurgimiento salvaje"]},
+   "abilities": [
+     {"id": "producir_llama", "name": "Producir llama", "description": "Lanzas una llama viva (1d8 fuego).", "kind": "attack", "ability": "wis", "damage": "1d8", "damageType": "fire", "ranged": true, "damageAtLevel": {"5": "2d8"}, "uses": null, "minLevel": 1},
+     {"id": "curar_heridas", "name": "Curar heridas", "description": "Curas 1d8 más tu mod. de Sabiduría.", "kind": "heal", "dice": "1d8", "addAbility": "wis", "uses": 3, "rest": "long", "minLevel": 1}]},
+  {"id": "fighter", "name": "Guerrero", "description": "Maestro del combate, entrenado con toda clase de armas y armaduras.",
+   "hitDie": 10, "primaryAbility": "str", "saves": ["str", "con"], "armorProf": ["light", "medium", "heavy", "shield"], "weaponProf": ["simple", "martial"],
+   "skillChoices": {"count": 2, "options": ["acrobatics", "animal_handling", "athletics", "history", "insight", "intimidation", "persuasion", "perception", "survival"]},
+   "unarmoredDefense": null,
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "chain_mail", "qty": 1}, {"id": "greatsword", "qty": 1}, {"id": "flail", "qty": 1}, {"id": "javelin", "qty": 8}, {"id": "dungeoneers_pack", "qty": 1}], "gp": 4},
+     {"id": "B", "items": [], "gp": 155}],
+   "features": {"1": ["Estilo de combate", "Tomar aliento", "Maestría con armas"], "2": ["Oleada de acción", "Mente táctica"], "3": ["Campeón"], "4": ["Mejora de característica"], "5": ["Ataque adicional", "Cambio táctico"]},
+   "abilities": [
+     {"id": "tomar_aliento", "name": "Tomar aliento", "description": "Recuperas 1d10 más tu nivel en puntos de golpe.", "kind": "heal", "dice": "1d10", "plusLevel": true, "uses": 1, "rest": "short", "minLevel": 1},
+     {"id": "golpe_decisivo", "name": "Golpe decisivo", "description": "Un ataque con arma con 1d8 de daño adicional.", "kind": "weaponStrike", "bonusDice": "1d8", "uses": 2, "rest": "short", "minLevel": 1}]},
+  {"id": "monk", "name": "Monje", "description": "Artista marcial que canaliza su energía interior.",
+   "hitDie": 8, "primaryAbility": "dex", "saves": ["str", "dex"], "armorProf": [], "weaponProf": ["simple", "martial:light"],
+   "skillChoices": {"count": 2, "options": ["acrobatics", "athletics", "history", "insight", "religion", "stealth"]},
+   "unarmoredDefense": "monk",
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "spear", "qty": 1}, {"id": "dagger", "qty": 5}, {"id": "artisans_tools", "qty": 1}, {"id": "explorers_pack", "qty": 1}], "gp": 11},
+     {"id": "B", "items": [], "gp": 50}],
+   "features": {"1": ["Artes marciales", "Defensa sin armadura"], "2": ["Enfoque del monje", "Movimiento sin armadura", "Metabolismo sobrenatural"], "3": ["Desviar ataques", "Guerrero de la Mano Abierta"], "4": ["Mejora de característica", "Caída lenta"], "5": ["Ataque adicional", "Golpe aturdidor"]},
+   "abilities": [
+     {"id": "rafaga_de_golpes", "name": "Ráfaga de golpes", "description": "Una ráfaga de golpes con 1d6 de daño adicional.", "kind": "weaponStrike", "bonusDice": "1d6", "uses": 3, "rest": "short", "minLevel": 1},
+     {"id": "golpe_aturdidor", "name": "Golpe aturdidor", "description": "Un golpe preciso con 1d8 de daño adicional de fuerza.", "kind": "weaponStrike", "bonusDice": "1d8", "bonusDamageType": "force", "uses": 2, "rest": "short", "minLevel": 5}]},
+  {"id": "paladin", "name": "Paladín", "description": "Caballero sagrado ligado a un juramento.",
+   "hitDie": 10, "primaryAbility": "str", "saves": ["wis", "cha"], "armorProf": ["light", "medium", "heavy", "shield"], "weaponProf": ["simple", "martial"],
+   "skillChoices": {"count": 2, "options": ["athletics", "insight", "intimidation", "medicine", "persuasion", "religion"]},
+   "unarmoredDefense": null,
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "chain_mail", "qty": 1}, {"id": "shield", "qty": 1}, {"id": "longsword", "qty": 1}, {"id": "javelin", "qty": 6}, {"id": "holy_symbol", "qty": 1}, {"id": "priests_pack", "qty": 1}], "gp": 9},
+     {"id": "B", "items": [], "gp": 150}],
+   "features": {"1": ["Imposición de manos", "Lanzamiento de conjuros", "Maestría con armas"], "2": ["Estilo de combate", "Castigo del paladín"], "3": ["Canalizar divinidad", "Juramento de Devoción"], "4": ["Mejora de característica"], "5": ["Ataque adicional", "Corcel fiel"]},
+   "abilities": [
+     {"id": "imposicion_de_manos", "name": "Imposición de manos", "description": "Curas 2d6 puntos de golpe con tu toque.", "kind": "heal", "dice": "2d6", "uses": 2, "rest": "long", "minLevel": 1},
+     {"id": "castigo_divino", "name": "Castigo divino", "description": "Un ataque con arma con 2d8 de daño radiante adicional.", "kind": "weaponStrike", "bonusDice": "2d8", "bonusDamageType": "radiant", "uses": 2, "rest": "long", "minLevel": 1}]},
+  {"id": "ranger", "name": "Explorador", "description": "Cazador y rastreador de tierras salvajes.",
+   "hitDie": 10, "primaryAbility": "dex", "saves": ["str", "dex"], "armorProf": ["light", "medium", "shield"], "weaponProf": ["simple", "martial"],
+   "skillChoices": {"count": 3, "options": ["animal_handling", "athletics", "insight", "investigation", "nature", "perception", "stealth", "survival"]},
+   "unarmoredDefense": null,
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "studded_leather", "qty": 1}, {"id": "scimitar", "qty": 1}, {"id": "shortsword", "qty": 1}, {"id": "longbow", "qty": 1}, {"id": "arrows", "qty": 20}, {"id": "quiver", "qty": 1}, {"id": "druidic_focus", "qty": 1}, {"id": "explorers_pack", "qty": 1}], "gp": 7},
+     {"id": "B", "items": [], "gp": 150}],
+   "features": {"1": ["Lanzamiento de conjuros", "Enemigo predilecto", "Maestría con armas"], "2": ["Explorador hábil", "Estilo de combate"], "3": ["Cazador"], "4": ["Mejora de característica"], "5": ["Ataque adicional"]},
+   "abilities": [
+     {"id": "golpe_certero", "name": "Golpe certero", "description": "Un ataque con arma con 1d6 de daño adicional.", "kind": "weaponStrike", "bonusDice": "1d6", "uses": 3, "rest": "long", "minLevel": 1},
+     {"id": "curar_heridas", "name": "Curar heridas", "description": "Curas 1d8 más tu mod. de Sabiduría.", "kind": "heal", "dice": "1d8", "addAbility": "wis", "uses": 2, "rest": "long", "minLevel": 1}]},
+  {"id": "rogue", "name": "Pícaro", "description": "Especialista en sigilo, precisión y golpes oportunos.",
+   "hitDie": 8, "primaryAbility": "dex", "saves": ["dex", "int"], "armorProf": ["light"], "weaponProf": ["simple", "martial:finesseOrLight"],
+   "skillChoices": {"count": 4, "options": ["acrobatics", "athletics", "deception", "insight", "intimidation", "investigation", "perception", "persuasion", "sleight_of_hand", "stealth"]},
+   "unarmoredDefense": null,
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "leather", "qty": 1}, {"id": "dagger", "qty": 2}, {"id": "shortsword", "qty": 1}, {"id": "shortbow", "qty": 1}, {"id": "arrows", "qty": 20}, {"id": "quiver", "qty": 1}, {"id": "thieves_tools", "qty": 1}, {"id": "burglars_pack", "qty": 1}], "gp": 8},
+     {"id": "B", "items": [], "gp": 100}],
+   "features": {"1": ["Pericia", "Ataque furtivo", "Jerga de ladrones", "Maestría con armas"], "2": ["Acción astuta"], "3": ["Ladrón", "Puntería firme"], "4": ["Mejora de característica"], "5": ["Golpe astuto", "Esquiva asombrosa"]},
+   "abilities": [
+     {"id": "ataque_furtivo", "name": "Ataque furtivo", "description": "Un ataque con arma sutil o a distancia con daño adicional (1d6 por cada dos niveles).", "kind": "weaponStrike", "bonusDice": "1d6", "scaling": "halfLevel", "weaponReq": "finesseOrRanged", "uses": null, "minLevel": 1},
+     {"id": "desvio_astuto", "name": "Desvío astuto", "description": "Te mueves con rapidez: +2 a la CA durante 3 rondas.", "kind": "buff", "uses": 2, "rest": "short", "minLevel": 1, "status": {"id": "desvio_astuto", "acBonus": 2, "rounds": 3}}]},
+  {"id": "sorcerer", "name": "Hechicero", "description": "Lanzador de conjuros con magia innata en la sangre.",
+   "hitDie": 6, "primaryAbility": "cha", "saves": ["con", "cha"], "armorProf": [], "weaponProf": ["simple"],
+   "skillChoices": {"count": 2, "options": ["arcana", "deception", "insight", "intimidation", "persuasion", "religion"]},
+   "unarmoredDefense": null,
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "spear", "qty": 1}, {"id": "dagger", "qty": 2}, {"id": "arcane_focus", "qty": 1}, {"id": "dungeoneers_pack", "qty": 1}], "gp": 28},
+     {"id": "B", "items": [], "gp": 50}],
+   "features": {"1": ["Lanzamiento de conjuros", "Hechicería innata"], "2": ["Fuente de magia", "Metamagia"], "3": ["Hechicería Dracónica"], "4": ["Mejora de característica"], "5": ["Revitalización hechicera"]},
+   "abilities": [
+     {"id": "rayo_de_fuego", "name": "Rayo de fuego", "description": "Un proyectil de fuego (1d10).", "kind": "attack", "ability": "cha", "damage": "1d10", "damageType": "fire", "ranged": true, "damageAtLevel": {"5": "2d10"}, "uses": null, "minLevel": 1},
+     {"id": "proyectil_arcano", "name": "Proyectil arcano", "description": "Tres dardos de fuerza que nunca fallan (3d4+3).", "kind": "attack", "autoHit": true, "damage": "3d4+3", "damageType": "force", "uses": 3, "rest": "long", "minLevel": 1}]},
+  {"id": "warlock", "name": "Brujo", "description": "Lanzador de conjuros con poder obtenido de un pacto.",
+   "hitDie": 8, "primaryAbility": "cha", "saves": ["wis", "cha"], "armorProf": ["light"], "weaponProf": ["simple"],
+   "skillChoices": {"count": 2, "options": ["arcana", "deception", "history", "intimidation", "investigation", "nature", "religion"]},
+   "unarmoredDefense": null,
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "leather", "qty": 1}, {"id": "sickle", "qty": 1}, {"id": "dagger", "qty": 2}, {"id": "arcane_focus", "qty": 1}, {"id": "book", "qty": 1}, {"id": "scholars_pack", "qty": 1}], "gp": 15},
+     {"id": "B", "items": [], "gp": 100}],
+   "features": {"1": ["Invocaciones sobrenaturales", "Magia de pacto"], "2": ["Astucia mágica"], "3": ["Patrón Infernal"], "4": ["Mejora de característica"], "5": ["Conjuros de tercer nivel"]},
+   "abilities": [
+     {"id": "explosion_sobrenatural", "name": "Explosión sobrenatural", "description": "Un rayo de energía mística (1d10 de fuerza).", "kind": "attack", "ability": "cha", "damage": "1d10", "damageType": "force", "ranged": true, "damageAtLevel": {"5": "2d10"}, "uses": null, "minLevel": 1},
+     {"id": "brazos_de_la_sima", "name": "Brazos de la sima", "description": "Tentáculos de oscuridad que golpean sin fallar (2d6 necrótico).", "kind": "attack", "autoHit": true, "damage": "2d6", "damageType": "necrotic", "uses": 2, "rest": "short", "minLevel": 1}]},
+  {"id": "wizard", "name": "Mago", "description": "Erudito de la magia arcana con un libro de conjuros.",
+   "hitDie": 6, "primaryAbility": "int", "saves": ["int", "wis"], "armorProf": [], "weaponProf": ["simple"],
+   "skillChoices": {"count": 2, "options": ["arcana", "history", "insight", "investigation", "medicine", "religion"]},
+   "unarmoredDefense": null,
+   "equipmentOptions": [
+     {"id": "A", "items": [{"id": "dagger", "qty": 2}, {"id": "arcane_focus", "qty": 1}, {"id": "robe", "qty": 1}, {"id": "spellbook", "qty": 1}, {"id": "scholars_pack", "qty": 1}], "gp": 5},
+     {"id": "B", "items": [], "gp": 55}],
+   "features": {"1": ["Lanzamiento de conjuros", "Rituales", "Recuperación arcana"], "2": ["Erudito"], "3": ["Evocador"], "4": ["Mejora de característica"], "5": ["Memorizar conjuro"]},
+   "abilities": [
+     {"id": "proyectil_de_fuego", "name": "Proyectil de fuego", "description": "Lanzas fuego contra un enemigo (1d10).", "kind": "attack", "ability": "int", "damage": "1d10", "damageType": "fire", "ranged": true, "damageAtLevel": {"5": "2d10"}, "uses": null, "minLevel": 1},
+     {"id": "dardo_magico", "name": "Dardo mágico", "description": "Tres dardos de fuerza que nunca fallan (3d4+3).", "kind": "attack", "autoHit": true, "damage": "3d4+3", "damageType": "force", "uses": 2, "rest": "long", "minLevel": 1}]}
+]

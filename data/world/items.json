@@ -1,0 +1,10 @@
+[
+  {"id": "pocion_curacion", "name": "Poción de curación", "kind": "consumable", "description": "Un líquido rojo que recompone la carne. Recupera 2d4+2 puntos de golpe.", "cost": "50 gp", "weight": 0.5,
+   "effects": [{"type": "heal", "dice": "2d4+2"}]},
+  {"id": "espada_luz", "name": "Espada de la Luz Primera", "base": "longsword", "bonus": 1, "description": "Una espada larga cuya hoja conserva un brillo tenue. Otorga +1 al ataque y al daño.", "cost": "500 gp"},
+  {"id": "llave_torre", "name": "Llave de la Torre", "kind": "quest", "description": "Una llave de hierro negro que abre el portón de la Torre del Faro.", "sellable": false},
+  {"id": "pescado_seco", "name": "Pescado seco", "kind": "gear", "description": "Huele fatal. A los gatos les encanta.", "cost": "5 sp", "weight": 0.5},
+  {"id": "hierba_luna", "name": "Hierba de luna", "kind": "quest", "description": "Hojas plateadas que solo brotan con niebla. Los druidas las aprecian.", "cost": "1 gp", "sellable": false},
+  {"id": "amuleto_bosque", "name": "Amuleto del bosque", "kind": "trinket", "description": "Un colgante de madera tallada con una hoja. Regalo de Lira.", "cost": "25 gp"},
+  {"id": "colmillo_lobo", "name": "Colmillo de lobo", "kind": "trinket", "description": "Un colmillo largo y amarillento.", "cost": "5 sp"}
+]

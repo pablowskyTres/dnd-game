@@ -1,0 +1,49 @@
+[
+  {"id": "dragonborn", "name": "Dracónido", "description": "Descendiente de dragones, con escamas, aliento elemental y porte orgulloso.", "size": "Medium", "speed": 30,
+   "traits": [
+     {"id": "draconic_ancestry", "name": "Linaje dracónico", "effect": {"resistance": "fire"}},
+     {"id": "breath_weapon", "name": "Aliento de dragón", "effect": {}},
+     {"id": "darkvision", "name": "Visión en la oscuridad", "effect": {"darkvision": 60}}]},
+  {"id": "dwarf", "name": "Enano", "description": "Resistente y tenaz, criado entre montañas y forjas.", "size": "Medium", "speed": 30,
+   "traits": [
+     {"id": "darkvision", "name": "Visión en la oscuridad", "effect": {"darkvision": 120}},
+     {"id": "dwarven_resilience", "name": "Resistencia enana", "effect": {"resistance": "poison"}},
+     {"id": "dwarven_toughness", "name": "Dureza enana", "effect": {"extraHpPerLevel": 1}},
+     {"id": "stonecunning", "name": "Astucia pétrea", "effect": {}}]},
+  {"id": "elf", "name": "Elfo", "description": "Ágil y longevo, con sentidos agudos y afinidad por la magia.", "size": "Medium", "speed": 30,
+   "traits": [
+     {"id": "darkvision", "name": "Visión en la oscuridad", "effect": {"darkvision": 60}},
+     {"id": "fey_ancestry", "name": "Ascendencia feérica", "effect": {}},
+     {"id": "keen_senses", "name": "Sentidos agudos", "effect": {}},
+     {"id": "trance", "name": "Trance", "effect": {}}]},
+  {"id": "gnome", "name": "Gnomo", "description": "Pequeño, curioso e ingenioso, con mente vivaz.", "size": "Small", "speed": 30,
+   "traits": [
+     {"id": "darkvision", "name": "Visión en la oscuridad", "effect": {"darkvision": 60}},
+     {"id": "gnomish_cunning", "name": "Astucia gnómica", "effect": {}}]},
+  {"id": "goliath", "name": "Goliat", "description": "Alto y fuerte, acostumbrado a las cumbres y a la competencia.", "size": "Medium", "speed": 35,
+   "traits": [
+     {"id": "giant_ancestry", "name": "Ascendencia gigante", "effect": {}},
+     {"id": "large_form", "name": "Forma grande", "effect": {}},
+     {"id": "powerful_build", "name": "Constitución poderosa", "effect": {}}]},
+  {"id": "halfling", "name": "Mediano", "description": "Pequeño, afortunado y valiente, amante del hogar y la buena mesa.", "size": "Small", "speed": 30,
+   "traits": [
+     {"id": "brave", "name": "Valentía", "effect": {}},
+     {"id": "halfling_nimbleness", "name": "Agilidad mediana", "effect": {}},
+     {"id": "luck", "name": "Suerte", "effect": {}},
+     {"id": "naturally_stealthy", "name": "Sigilo natural", "effect": {}}]},
+  {"id": "human", "name": "Humano", "description": "Versátil y ambicioso, se adapta a cualquier camino.", "size": "Medium", "speed": 30,
+   "traits": [
+     {"id": "resourceful", "name": "Ingenioso", "effect": {}},
+     {"id": "skillful", "name": "Habilidoso", "effect": {}},
+     {"id": "versatile", "name": "Versátil", "effect": {}}]},
+  {"id": "orc", "name": "Orco", "description": "Fuerte y resistente, con una energía que no se rinde fácilmente.", "size": "Medium", "speed": 30,
+   "traits": [
+     {"id": "adrenaline_rush", "name": "Descarga de adrenalina", "effect": {}},
+     {"id": "darkvision", "name": "Visión en la oscuridad", "effect": {"darkvision": 120}},
+     {"id": "relentless_endurance", "name": "Aguante implacable", "effect": {}}]},
+  {"id": "tiefling", "name": "Tiefling", "description": "Marcado por un linaje infernal, con cuernos, cola y magia innata.", "size": "Medium", "speed": 30,
+   "traits": [
+     {"id": "darkvision", "name": "Visión en la oscuridad", "effect": {"darkvision": 60}},
+     {"id": "fiendish_legacy", "name": "Legado infernal", "effect": {"resistance": "fire"}},
+     {"id": "otherworldly_presence", "name": "Presencia sobrenatural", "effect": {}}]}
+]
