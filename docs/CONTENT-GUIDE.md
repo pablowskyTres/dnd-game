@@ -93,6 +93,11 @@ En `data/world/quests.json`:
 
 En `data/world/locations.json` cada lugar tiene `description`, `exits`, `npcs`, `points`, `shop`, `encounter` y `restAllowed` (con `restCost` en cobre). Una salida con `requires` queda bloqueada hasta cumplirlo (con `"hidden": true` ni se muestra). Un punto de interés puede tener `effects` directos o un `check` con `success` y `failure`.
 
+- Un `check` se puede repetir hasta acertar, salvo que lleve `"retry": false`: entonces el primer intento es definitivo y el punto queda hecho. Usa `retry: false` en las pruebas que abren una ruta de la misión y deja siempre otra vía (como el diálogo con Gorm para la torre), para que un fallo no bloquee la partida.
+- Las armaduras y escudos solo se equipan si la clase tiene competencia (`armorProf` en `classes.json`). `armor.json` no tiene requisitos de Fuerza ni desventaja de sigilo porque el prototipo no modela velocidad ni sigilo.
+- Un `special` de enemigo o compañero con `"uses": null` se puede usar sin límite. Si no se indica `uses`, un enemigo lo usa una vez y un compañero sin límite.
+- Derrota: si los PG del jugador llegan a 0 termina la partida (no hay salvaciones contra la muerte ni `onDefeat`). La partida no se autoguarda durante un combate, así que «Cargar autoguardado» vuelve a un punto anterior a la pelea. Un compañero caído queda con 1 PG tras una victoria, pero sigue a 0 PG si el grupo huye.
+
 ## Objetos, enemigos y compañeros
 
 - Objetos: `data/world/items.json`. Un objeto con `"base": "longsword"` hereda las estadísticas de un arma o armadura del SRD y puede añadir `"bonus": 1`. Los consumibles llevan `effects` como `{"type": "heal", "dice": "2d4+2"}`.

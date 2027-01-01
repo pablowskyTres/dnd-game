@@ -98,3 +98,25 @@ test('MemoryStorage imita la interfaz del almacenamiento web', () => {
   m.removeItem('a');
   assert.equal(m.getItem('a'), null);
 });
+
+test('deserialize rechaza guardados que referencian datos inexistentes', () => {
+  const base = makeState('fighter', {}, 5);
+  const mutate = (fn) => { const s = structuredClone(base); fn(s); return serialize(s); };
+  assert.doesNotThrow(() => deserialize(serialize(base)));
+  assert.throws(() => deserialize(mutate((s) => { s.location = 'atlantida'; })), /ubicación desconocido|ubicación.*atlantida/);
+  assert.throws(() => deserialize(mutate((s) => { s.player.inventory.push({ id: 'espada_fantasma', qty: 1 }); })), /objeto.*espada_fantasma/);
+  assert.throws(() => deserialize(mutate((s) => { s.player.equipped.armor = 'armadura_fantasma'; })), /armadura_fantasma/);
+  assert.throws(() => deserialize(mutate((s) => { s.quests.mision_fantasma = { status: 'active', stage: 0 }; })), /misión.*mision_fantasma/);
+  assert.throws(() => deserialize(mutate((s) => { s.companion = { ...s.companion, id: 'dragon' }; })), /compañero.*dragon/);
+});
+
+test('la puerta de la torre no admite reintentos: un fallo deja el punto hecho', () => {
+  let s = { ...makeState('wizard', {}, 3), location: 'camino_bosque' };
+  s = applyEffects(s, [{ type: 'startQuest', id: 'la_luz_apagada' }]).state;
+  const fakeRng = { int: () => 1, next: () => 0, pick: (a) => a[0], getState: () => 1, setState() {} };
+  const first = interact(s, 'porton_forzar', { rng: fakeRng });
+  assert.equal(first.check.success, false);
+  assert.equal(first.state.flags['hecho:camino_bosque:porton_forzar'], true);
+  assert.equal(interact(first.state, 'porton_forzar', { rng: fakeRng }).error, 'ya_hecho');
+  assert.notEqual(first.state.flags.torre_desbloqueada, true);
+});

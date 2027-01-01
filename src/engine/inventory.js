@@ -51,6 +51,12 @@ export function removeItem(character, id, qty = 1) {
   return { ok: true, character: next };
 }
 
+/** ¿Tiene la clase competencia con esta armadura o escudo? */
+export function isProficientWithArmor(character, def) {
+  const profs = getData().classes[character.classId]?.armorProf ?? [];
+  return profs.includes(def.kind === 'shield' ? 'shield' : def.category);
+}
+
 function isTwoHanded(def) {
   return def.properties?.includes('two-handed');
 }
@@ -61,11 +67,13 @@ function isLight(def) {
 
 /**
  * Equipa un objeto. Ranuras: mainHand, offHand, armor.
- * Códigos de error: no_tienes_objeto, no_equipable, ranura_invalida, manos_ocupadas, arma_no_ligera.
+ * Códigos de error: no_tienes_objeto, no_equipable, ranura_invalida, manos_ocupadas, arma_no_ligera, sin_competencia.
+ * Las armaduras y escudos exigen competencia de clase (`armorProf`); sin ella no se equipan.
  */
 export function equip(character, id, slot) {
   const def = getItemDef(id);
   if (!def || getCount(character, id) < 1) return fail(character, 'no_tienes_objeto');
+  if ((def.kind === 'armor' || def.kind === 'shield') && !isProficientWithArmor(character, def)) return fail(character, 'sin_competencia');
   const next = clone(character);
   // Una copia ya equipada en otra ranura no cuenta como disponible.
   const inOtherSlot = SLOTS.filter((s) => next.equipped[s] === id && s !== slot).length;

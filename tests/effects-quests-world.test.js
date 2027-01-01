@@ -300,10 +300,13 @@ test('puntos de interés: una vez, con prueba y reintento tras fallar', () => {
   assert.equal(interact(s, 'no_existe').error, 'sin_punto');
   assert.equal(interact(s, 'porton_forzar').error, 'requisitos', 'solo con la misión activa');
   s = E(s, [{ type: 'startQuest', id: 'la_luz_apagada' }]).state;
-  const fail = interact(s, 'porton_forzar', { rng: fakeRng([1]) });
+  const fail = interact(s, 'sendero_oculto', { rng: fakeRng([1]) });
   assert.equal(fail.check.success, false);
-  assert.ok(!fail.state.flags.torre_desbloqueada);
-  assert.equal(interact(fail.state, 'porton_forzar', { rng: fakeRng([20]) }).state.flags.torre_desbloqueada, true, 'se puede reintentar');
+  assert.ok(!fail.state.flags.arboleda_descubierta);
+  assert.equal(interact(fail.state, 'sendero_oculto', { rng: fakeRng([20]) }).state.flags.arboleda_descubierta, true, 'se puede reintentar');
+  const door = interact(s, 'porton_forzar', { rng: fakeRng([1]) });
+  assert.equal(door.check.success, false);
+  assert.equal(interact(door.state, 'porton_forzar', { rng: fakeRng([20]) }).error, 'ya_hecho', 'la puerta no admite reintentos');
   assert.ok(getPoints(s).some((p) => p.id === 'porton_derribar' && p.check.dc === 15));
 });
 

@@ -1,6 +1,8 @@
 // Guardado y carga. El adaptador de almacenamiento se inyecta (el almacenamiento del navegador en el
 // navegador, MemoryStorage en tests); este módulo no usa globales del navegador.
 
+import { getData } from './data.js';
+
 export const SAVE_VERSION = 1;
 export const SLOT_IDS = ['auto', '1', '2', '3'];
 const KEY_PREFIX = 'brumaceda:save:';
@@ -53,6 +55,23 @@ export function deserialize(text) {
   if (!payload || typeof payload !== 'object' || !payload.state) throw new Error('El guardado está incompleto');
   const state = migratePayload(payload);
   if (!state.player || !state.location || typeof state.rng !== 'number') throw new Error('El guardado está incompleto');
+  checkReferences(state);
+  return state;
+}
+
+/** Comprueba que ubicación, objetos, misiones y compañero del guardado existen en los datos cargados. */
+export function checkReferences(state) {
+  const data = getData();
+  const bad = (what, id) => new Error(`El guardado no es compatible con los datos actuales: ${what} desconocido "${id}"`);
+  if (!data.locations[state.location]) throw bad('ubicación', state.location);
+  for (const e of state.player.inventory ?? []) if (!data.items[e.id]) throw bad('objeto', e.id);
+  for (const id of Object.values(state.player.equipped ?? {})) if (id && !data.items[id]) throw bad('objeto equipado', id);
+  for (const id of Object.keys(state.quests ?? {})) if (!data.quests[id]) throw bad('misión', id);
+  if (state.companion && !data.companions[state.companion.id]) throw bad('compañero', state.companion.id);
+  if (state.player.classId && !data.classes[state.player.classId]) throw bad('clase', state.player.classId);
+  for (const c of state.combat?.combatants ?? []) {
+    if (c.side === 'enemy' && c.enemyId && !data.enemies[c.enemyId]) throw bad('enemigo', c.enemyId);
+  }
   return state;
 }
 

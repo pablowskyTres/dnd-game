@@ -353,3 +353,35 @@ test('los datos de enemigos parten de estadísticas SRD y el combate completo es
   assert.deepEqual(run(), run());
   assert.ok(makeCharacter('fighter'));
 });
+
+test('un especial con usos null (ilimitado) se usa siempre en la IA de enemigos', () => {
+  const { combat: start } = duel(['trasgo']);
+  let combat = structuredClone(start);
+  const enemy = combat.combatants.find((c) => c.side === 'enemy');
+  enemy.special = { name: 'Golpe bestial', toHit: 100, damage: '1d1', damageType: 'slashing' };
+  enemy.specialUses = null;
+  const names = [];
+  for (let i = 0; i < 3; i++) {
+    combat.turnIndex = combat.order.indexOf('player');
+    const r = performAction(combat, { type: 'defend' }, createRng(9 + i));
+    assert.equal(r.error, null);
+    combat = r.combat;
+    names.push(...r.entries.filter((e) => e.type === 'attack' && e.actor === enemy.id).map((e) => e.label));
+    assert.equal(getCombatant(combat, enemy.id).specialUses, null, 'los usos ilimitados no se consumen');
+  }
+  assert.ok(names.length >= 2);
+  assert.ok(names.every((n) => n.includes('Golpe bestial')), names.join('|'));
+});
+
+test('un especial con usos numéricos se agota', () => {
+  const { combat: start } = duel(['trasgo']);
+  let combat = structuredClone(start);
+  const enemy = combat.combatants.find((c) => c.side === 'enemy');
+  enemy.special = { name: 'Golpe bestial', toHit: 100, damage: '1d1', damageType: 'slashing' };
+  enemy.specialUses = 1;
+  for (let i = 0; i < 2; i++) {
+    combat.turnIndex = combat.order.indexOf('player');
+    combat = performAction(combat, { type: 'defend' }, createRng(4 + i)).combat;
+  }
+  assert.equal(getCombatant(combat, enemy.id).specialUses, 0);
+});

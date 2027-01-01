@@ -74,6 +74,7 @@ registerProvider('ia', async (entity, { manifest }) => {
 - `resolvePortraitAsync(entity, manifest)` prueba primero la imagen del usuario, después los proveedores en el orden en que se registraron y, al final, el SVG generado.
 - El resultado se guarda en una caché en memoria con clave `entity.id` (`getCachedPortrait`, `clearPortraitCache`). Para conservarlo entre sesiones habría que guardarlo en IndexedDB o en la partida; esa parte no está hecha.
 - Si un proveedor falla o devuelve algo inválido, se ignora.
+- Un resultado `type: 'svg'` se inserta en la página sin filtrar (`innerHTML`). Registra solo proveedores de confianza y escapa o sanea el marcado que venga de terceros. El generador incluido escapa sus datos.
 - `portraitNode` (en `src/ui/portrait.js`) dibuja primero el retrato síncrono y lo sustituye cuando llega el del proveedor, si hay alguno registrado.
 
 No hay ningún proveedor de IA incluido ni se hacen llamadas de red.

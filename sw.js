@@ -1,6 +1,6 @@
 // Service worker: caché primero para el cascarón de la aplicación y los datos.
 // Sube VERSION cada vez que cambie cualquier archivo precacheado.
-const VERSION = 'brumaceda-v1';
+const VERSION = 'brumaceda-v2';
 
 const PRECACHE = [
   './',

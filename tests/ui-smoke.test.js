@@ -307,3 +307,37 @@ test('la animación del dado termina en el resultado y se omite con movimiento r
   assert.equal(still.length, 0);
   assert.doesNotMatch(calm.className, /rolling/);
 });
+
+test('un guardado con datos inexistentes no sustituye la partida ni deja la pantalla en blanco', () => {
+  const ctx = makeApp();
+  const { app, root } = ctx;
+  app.startNew(makeState('fighter').player);
+  const good = app.game;
+  const bad = JSON.stringify({ version: 1, meta: {}, state: { ...structuredClone(good), location: 'atlantida' } });
+  assert.throws(() => app.importText(bad), /atlantida/);
+  assert.equal(app.game, good);
+  assert.equal(app.screen, 'explore');
+  assert.ok(textOf(root).length > 0);
+  // Un estado que falla al dibujarse se revierte y deja un aviso.
+  const realRender = app.render;
+  let calls = 0;
+  app.render = function render() {
+    if (calls++ === 0) throw new Error('fallo de dibujo');
+    return realRender.call(app);
+  };
+  assert.throws(() => app.loadState(structuredClone(good)), /fallo de dibujo/);
+  assert.equal(app.game, good);
+  assert.match(app.notice, /No se pudo cargar/);
+  assert.ok(textOf(root).length > 0);
+});
+
+test('no se autoguarda durante un combate', () => {
+  const { app } = makeApp();
+  app.startNew(makeState('fighter').player);
+  const before = app.saves.listSlots()[0].summary.location;
+  const s = applyEffects(app.game, [{ type: 'startCombat', enemies: ['trasgo'] }]).state;
+  app.game = s;
+  app.saves.autosave = () => { throw new Error('no debería guardar'); };
+  assert.doesNotThrow(() => app.autosave());
+  assert.ok(before);
+});

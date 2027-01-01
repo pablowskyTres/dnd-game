@@ -78,7 +78,7 @@ function enemyCombatant(def, instanceId, name) {
   return {
     id: instanceId, name, side: 'enemy', kind: 'enemy', enemyId: def.id, hp: def.hp, maxHp: def.hp, ac: def.ac,
     initiativeBonus: def.initiativeBonus ?? 0, initiative: 0, defending: false, statuses: [], resistances: [...(def.resistances ?? [])],
-    down: false, attack: def.attack, special: def.special ?? null, specialUses: def.special ? (def.special.uses ?? 1) : null,
+    down: false, attack: def.attack, special: def.special ?? null, specialUses: def.special ? (def.special.uses === undefined ? 1 : def.special.uses) : null,
     xp: def.xp ?? 0, cp: def.cp ?? 0, loot: def.loot ?? [], boss: !!def.boss, noFlee: !!def.noFlee,
     portraitSeed: def.portraitSeed, appearance: def.appearance ?? null, portrait: def.portrait ?? null,
   };
@@ -246,13 +246,18 @@ function pickLowestHp(list) {
   return list.reduce((best, x) => (best === null || x.hp < best.hp ? x : best), null);
 }
 
+/** `specialUses: null` significa usos ilimitados (igual que `uses: null` en las habilidades del jugador). */
+function hasUses(actor) {
+  return actor.specialUses === null || actor.specialUses > 0;
+}
+
 function aiAct(c, actor, rng, out) {
   if (actor.side === 'enemy') {
     const target = pickLowestHp(livingSide(c, 'player'));
     if (!target) return;
     let spec = { name: actor.attack.name, bonus: actor.attack.toHit, damage: actor.attack.damage, damageType: actor.attack.damageType, melee: true };
-    if (actor.special && actor.specialUses > 0) {
-      actor.specialUses -= 1;
+    if (actor.special && hasUses(actor)) {
+      if (actor.specialUses !== null) actor.specialUses -= 1;
       const s = actor.special;
       spec = { name: s.name, bonus: s.toHit, damage: s.damage, damageType: s.damageType, melee: true };
     }
@@ -262,16 +267,16 @@ function aiAct(c, actor, rng, out) {
   // Compañero
   const player = playerOf(c);
   const sp = actor.special;
-  if (sp && sp.kind === 'heal' && actor.specialUses > 0 && player.hp * 2 <= player.maxHp) {
-    actor.specialUses -= 1;
+  if (sp && sp.kind === 'heal' && hasUses(actor) && player.hp * 2 <= player.maxHp) {
+    if (actor.specialUses !== null) actor.specialUses -= 1;
     healRoll(c, actor, player, sp.name, sp.dice, rng, out);
     return;
   }
   const target = pickLowestHp(livingSide(c, 'enemy'));
   if (!target) return;
   let spec = { name: actor.attack.name, bonus: actor.attack.toHit, damage: actor.attack.damage, damageType: actor.attack.damageType, melee: true };
-  if (sp && sp.kind === 'attack' && actor.specialUses > 0) {
-    actor.specialUses -= 1;
+  if (sp && sp.kind === 'attack' && hasUses(actor)) {
+    if (actor.specialUses !== null) actor.specialUses -= 1;
     spec = { name: sp.name, bonus: sp.toHit, damage: sp.damage, damageType: sp.damageType, melee: true };
   }
   attackRoll(c, actor, target, spec, rng, out);

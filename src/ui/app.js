@@ -88,7 +88,8 @@ export function createApp({ root, manifest = { images: [] }, storage, now = null
       app.render();
     },
     autosave() {
-      if (!app.game) return;
+      // Sin autoguardado durante el combate: recargar no permite repetir una ronda con el mismo estado del RNG.
+      if (!app.game || app.game.combat) return;
       try {
         app.saves.autosave(app.game);
       } catch {
@@ -104,11 +105,20 @@ export function createApp({ root, manifest = { images: [] }, storage, now = null
       app.go('explore');
     },
     loadState(state) {
+      const previous = { game: app.game, log: app.log, levelUps: app.levelUps, screen: app.screen, ui: app.ui };
       app.game = state;
       app.log = [];
       app.levelUps = [];
       app.say(t('ui.partida_cargada'));
-      app.go(state.combat ? 'combat' : state.dialogue ? 'dialogue' : 'explore');
+      try {
+        app.go(state.combat ? 'combat' : state.dialogue ? 'dialogue' : 'explore');
+      } catch (e) {
+        // Un guardado que no se puede dibujar no debe dejar la pantalla en blanco: se restaura lo anterior.
+        Object.assign(app, { game: previous.game, log: previous.log, levelUps: previous.levelUps, screen: previous.screen, ui: previous.ui });
+        app.notice = `${t('ui.error_cargar')} ${e.message}`;
+        app.render();
+        throw e;
+      }
     },
     loadSlot(slot) {
       try {

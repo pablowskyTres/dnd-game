@@ -215,3 +215,28 @@ test('los objetos de misión no se pueden vender', () => {
   const ch = addItem(makeCharacter('fighter'), 'llave_torre').character;
   assert.equal(sellItem(ch, 'llave_torre').error, 'no_vendible');
 });
+
+test('equip rechaza armadura y escudo sin competencia de clase', () => {
+  let wiz = makeCharacter('wizard');
+  wiz = addItem(addItem(addItem(wiz, 'plate').character, 'shield').character, 'leather').character;
+  const plate = equip(wiz, 'plate', 'armor');
+  assert.equal(plate.ok, false);
+  assert.equal(plate.error, 'sin_competencia');
+  assert.equal(plate.character.equipped.armor, wiz.equipped.armor);
+  assert.equal(equip(wiz, 'shield', 'offHand').error, 'sin_competencia');
+  assert.equal(equip(wiz, 'leather', 'armor').error, 'sin_competencia', 'el mago no tiene armadura ligera');
+
+  let fighter = addItem(makeCharacter('fighter'), 'plate').character;
+  const ok = equip(fighter, 'plate', 'armor');
+  assert.equal(ok.ok, true);
+  assert.equal(ok.character.ac, 18);
+  let cleric = addItem(makeCharacter('cleric'), 'plate').character;
+  assert.equal(equip(cleric, 'plate', 'armor').error, 'sin_competencia', 'el clérigo no usa armadura pesada');
+});
+
+test('armor.json no declara campos que el motor no lee', () => {
+  const allowed = new Set(['id', 'name', 'category', 'acBase', 'dexCap', 'acBonus', 'cost', 'weight']);
+  for (const a of data.raw.armor) {
+    for (const key of Object.keys(a)) assert.ok(allowed.has(key), `${a.id}: campo sin efecto "${key}"`);
+  }
+});
