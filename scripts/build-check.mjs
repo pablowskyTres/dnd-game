@@ -6,6 +6,7 @@ import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, loadRaw } from './lib/node-data.mjs';
 import { validateData } from './lib/validate.mjs';
+import { checkWeb } from './check-ui-imports.mjs';
 
 const failures = [];
 
@@ -33,6 +34,8 @@ for (const file of walk(join(ROOT, 'src/engine'))) {
   const m = FORBIDDEN.exec(code);
   if (m) failures.push(`${relative(ROOT, file)}: usa "${m[1]}" (el motor no puede tocar el DOM)`);
 }
+
+failures.push(...await checkWeb());
 
 const { raw, errors } = loadRaw();
 failures.push(...errors);
